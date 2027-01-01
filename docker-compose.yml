@@ -1,0 +1,20 @@
+services:
+  mcp-researcher:
+    build: .
+    ports:
+      - "8001:8001"
+    environment:
+      - MCP_WORKSPACE_ROOT=/app
+      - MCP_MEMORY_DB_PATH=/app/data/graph_memory.sqlite3
+      - MCP_MAX_CONCURRENCY=4
+      - MCP_OPENAI_API_KEY=${MCP_OPENAI_API_KEY:-}
+    volumes:
+      - mcp_memory:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  mcp_memory:

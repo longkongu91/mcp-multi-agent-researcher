@@ -1,0 +1,18 @@
+{
+  "goals_evaluated": 5,
+  "mean_evidence_coverage": 1.0,
+  "avg_tool_calls_per_run": 16.0,
+  "local_sequential_p50_ms": 17.12,
+  "local_parallel_p50_ms": 17.29,
+  "local_parallel_p95_ms": 17.46,
+  "io_bound_sequential_ms": 279.61,
+  "io_bound_parallel_ms": 106.11,
+  "io_bound_dag_speedup_x": 2.64,
+  "memory_1hop_recall": 0.6667,
+  "memory_2hop_recall": 1.0,
+  "final_graph_stats": {
+    "entities": 19,
+    "triples": 13,
+    "episodes": 12
+  }
+}
